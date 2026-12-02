@@ -14,7 +14,7 @@ server {
 
     client_max_body_size 50m;
 
-    root /home/dpadmin/dozensur-frontend;
+    root /var/www/dozensur;
     index index.html;
 
     location /api/ {
