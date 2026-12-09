@@ -1,0 +1,37 @@
+# Installed on the server as /etc/fail2ban/jail.d/nginx-http.local.
+# Bans clients from ports 80 and 443. The sshd jail stays in defaults-debian.conf.
+# Global bantime is 60m and findtime is 10m, from /etc/fail2ban/jail.local.
+# backend=auto and an empty journalmatch are required because nginx logs to files,
+# while the Debian fail2ban default backend is the systemd journal.
+
+[nginx-http-auth]
+enabled = true
+backend = auto
+journalmatch =
+port = http,https
+logpath = /var/log/nginx/error.log
+maxretry = 5
+
+[nginx-bad-request]
+enabled = true
+backend = auto
+journalmatch =
+port = http,https
+logpath = /var/log/nginx/access.log
+maxretry = 10
+
+[nginx-botsearch]
+enabled = true
+backend = auto
+journalmatch =
+port = http,https
+logpath = /var/log/nginx/access.log
+maxretry = 8
+
+[nginx-limit-req]
+enabled = true
+backend = auto
+journalmatch =
+port = http,https
+logpath = /var/log/nginx/error.log
+maxretry = 30
