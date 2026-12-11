@@ -38,6 +38,32 @@ server {
         proxy_read_timeout 120s;
     }
 
+    # Godot export. Django checks the login on /game/sanctuary/ and answers with
+    # X-Accel-Redirect here. export_web.sh writes the .gz files gzip_static uses.
+    # The nginx user needs read access down this path.
+    location /_sanctuary_build/ {
+        internal;
+        alias /home/dpadmin/dozensur-backend/dptracker/godot_game/builds/web/;
+        types {
+            text/html html;
+            text/javascript js;
+            application/wasm wasm;
+            application/octet-stream pck;
+            image/png png;
+            image/svg+xml svg;
+            image/x-icon ico;
+            application/json json;
+        }
+        gzip_static on;
+        gzip on;
+        gzip_vary on;
+        gzip_types text/javascript application/wasm application/octet-stream application/json image/svg+xml;
+        add_header Cache-Control "no-cache" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Cross-Origin-Opener-Policy "unsafe-none" always;
+    }
+
     location /backoffice/ {
         proxy_pass http://127.0.0.1:8000;
         proxy_set_header Host $host;
